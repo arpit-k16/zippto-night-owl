@@ -1,0 +1,8 @@
+# Keep source records, local analysis databases and caches private
+*.zip
+*.csv
+*.sqlite*
+*.db*
+data/
+.venv/
+__pycache__/
