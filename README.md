@@ -8,7 +8,15 @@
 
 The 29,343 night orders generated about ₹48.71 each after rider and packaging costs. Running 16 stores for 56 nights cost ₹2,060,800, or ₹70.23 per order. That left an overall night loss of about ₹631,513.
 
-Free delivery users placed 0.746706 night orders per assigned user versus 0.650129 for control, a **14.85% lift**. This measures order volume. It does not establish whether waiving the fee improved contribution. The repeat rate of 85.72% applies only to the 8,968 customers who tried night delivery.
+## Did the free-delivery offer work?
+
+The free-delivery group placed 0.746706 night orders per assigned user versus 0.650129 for control, a **14.85% lift**. Waiving the fee reduced contribution before fixed store costs by **₹12.48 per assigned user** over eight weeks (95% confidence interval for the loss, ₹10.80 to ₹14.16). The extra orders did not cover the lost fees.
+
+![Weekly difference in night orders per 100 assigned users](charts/weekly_lift.png)
+
+The lift declined from 36.6% in week one to nearly zero in week eight. The repeat rate of 85.72% applies only to the 8,968 customers who tried night delivery. They averaged 3.439 daytime orders after launch, compared with 3.437 among other assigned customers.
+
+[Read the experiment and customer behaviour report](reports/experiment_results.md) · [Experiment SQL](sql/experiment.sql) · [Daytime comparisons](sql/customer_behavior.sql)
 
 ## Reproduce the results
 
@@ -18,10 +26,23 @@ Use Python 3.10+ with SQLite 3.25+ and the original Zippto Night Owl v1.1 archiv
 $archive = "$HOME\Downloads\1797833337810-zippto_night_owl_v1.1.zip"
 python analyze.py $archive
 python analyze.py $archive --check
-python -m unittest -v
+python -m unittest test_analysis -v
 ```
 
 The first command after setting the path regenerates `ANSWERS.md`. To verify an existing report without overwriting it, run the `--check` command first. The unit tests use synthetic records and run without the ZIP.
+
+### Experiment and daytime analysis
+
+The separate experiment module uses NumPy, SciPy and Matplotlib. It checks the original 12 answers, then verifies weekly order totals and the allocation of store costs. Only aggregate results and charts are written to disk.
+
+```powershell
+python -m pip install -r requirements-analysis.txt
+python -m unittest -v
+python -m analysis.experiment_analysis $archive --check
+python -m analysis.experiment_analysis $archive
+```
+
+The last command rebuilds the report and three charts. The preceding check compares the two Markdown reports against a fresh calculation without writing files.
 
 ## Counting rules
 
@@ -36,5 +57,4 @@ The first command after setting the path regenerates `ANSWERS.md`. To verify an 
 | Date (IST) | Completed | Verification |
 |---|---|---|
 | 21 Dec 2026 | Profiled v1.1, cleaned orders, linked refunds, calculated city margins and answered all 12 questions in SQL. | Compared SQL results with an independent Python calculation and tested midnight, refunds, idle stores and zero-order users. |
-
-Next analysis to consider is whether the night-order lift persists week by week and covers the delivery fees waived.
+| 22 Dec 2026 | Evaluated the fee waiver, checked group balance and weekly effects, and compared daytime demand across customer groups. | Reconciled 42,000 assignments and 29,343 night orders, checked allocated costs against total margin and ran eight tests. |
