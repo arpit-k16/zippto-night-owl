@@ -31,6 +31,12 @@ Performance opens on night deliveries. Choose a city, band, launch week (W9–W1
 
 To rebuild the four aggregate Parquet tables, use `python -m dashboard.build $archive` after setting the path below. The export reconciles each city and band against SQL. It stops if a future dataset has idle store-nights that cannot be allocated to orders. Run `python -m unittest test_dashboard -v` for dashboard checks. Install both requirements files for the full test suite.
 
+### Planning tools
+
+- [Four-week forecast](reports/forecast_results.md) compares seasonal naive and weekday smoothing using rolling validation. Rebuild with `python -m analysis.forecast`. The estimates assume a stable weekly pattern.
+- **Break-even** adjusts demand, basket value, delivery fees, rider cost and store costs independently. The baseline is the observed eight-week night business.
+- **Ask the data** matches questions locally to supported metrics and calculations. Try “Why is Hyderabad losing money?” followed by “And Mumbai?” or “How many orders to break even?”. The chat has no external model or arbitrary SQL access. It defaults to night orders and supports dataset weeks W9–W16.
+
 ## Reproduce the results
 
 Use Python 3.10+ with SQLite 3.25+ and the original Zippto Night Owl v1.1 archive. The script reads the ZIP directly and runs SQLite in memory. It requires no third-party packages. From the project directory in PowerShell, adjust the path if needed.
@@ -72,3 +78,4 @@ The last command rebuilds the report and three charts. The preceding check compa
 | 21 Dec 2026 | Profiled v1.1, cleaned orders, linked refunds, calculated city margins and answered all 12 questions in SQL. | Compared SQL results with an independent Python calculation and tested midnight, refunds, idle stores and zero-order users. |
 | 22 Dec 2026 | Evaluated the fee waiver, checked group balance and weekly effects, and compared daytime demand across customer groups. | Reconciled 42,000 assignments and 29,343 night orders, checked allocated costs against total margin and ran eight tests. |
 | 24 Dec 2026 | Completed the dashboard planned for 23 Dec. Added six KPIs, city and store detail, experiment results and an audit view. | Reconciled city margins and checked all 405 filter combinations. |
+| 24 Dec 2026 | Added the four-week night forecast, break-even simulator and local data chat. | Backtested two models and tested scenario changes, city totals and follow-up questions. |

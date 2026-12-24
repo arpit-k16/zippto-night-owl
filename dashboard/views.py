@@ -21,7 +21,7 @@ def week_label(value):
 
 def chart(fig, height=270):
     fig.update_layout(height=height, margin=dict(l=5, r=14, t=12, b=6),
-                      showlegend=False, hovermode="x unified")
+                      showlegend=False, hovermode=fig.layout.hovermode or "x unified")
     fig.update_yaxes(gridcolor="rgba(151,180,210,.14)", zerolinecolor="#617794")
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 

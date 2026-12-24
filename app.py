@@ -3,6 +3,7 @@ import streamlit as st
 
 from dashboard.metrics import read
 from dashboard.views import performance, experiment, audit
+from dashboard.tools import demand, simulator, chat
 
 st.set_page_config(page_title="Zippto · Night Owl", page_icon="🌙", layout="wide")
 
@@ -13,7 +14,8 @@ def load_tables():
 
 
 tables = load_tables()
-views = {"Performance": performance, "Fee experiment": experiment, "Data quality": audit}
+views = {"Performance": performance, "Fee experiment": experiment, "Demand forecast": demand,
+         "Break-even": simulator, "Ask the data": chat, "Data quality": audit}
 with st.sidebar:
     st.subheader(":material/bedtime: Zippto Night Owl")
     st.caption("28 Sep – 22 Nov 2026  ·  IST")
