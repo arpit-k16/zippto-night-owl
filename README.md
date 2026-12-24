@@ -18,6 +18,19 @@ The lift declined from 36.6% in week one to nearly zero in week eight. The repea
 
 [Read the experiment and customer behaviour report](reports/experiment_results.md) · [Experiment SQL](sql/experiment.sql) · [Daytime comparisons](sql/customer_behavior.sql)
 
+## Interactive dashboard
+
+Run the Streamlit app with the bundled aggregates. The app requires no archive, credentials or customer IDs.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Performance opens on night deliveries. Choose a city, band, launch week (W9–W16) and experiment group, then select a store to inspect hourly results. Repeat rate counts buyers with two or more deliveries within the selected filters. The fee experiment uses the full assignment population. Data quality covers the original 16 weeks.
+
+To rebuild the four aggregate Parquet tables, use `python -m dashboard.build $archive` after setting the path below. The export reconciles each city and band against SQL. It stops if a future dataset has idle store-nights that cannot be allocated to orders. Run `python -m unittest test_dashboard -v` for dashboard checks. Install both requirements files for the full test suite.
+
 ## Reproduce the results
 
 Use Python 3.10+ with SQLite 3.25+ and the original Zippto Night Owl v1.1 archive. The script reads the ZIP directly and runs SQLite in memory. It requires no third-party packages. From the project directory in PowerShell, adjust the path if needed.
@@ -58,3 +71,4 @@ The last command rebuilds the report and three charts. The preceding check compa
 |---|---|---|
 | 21 Dec 2026 | Profiled v1.1, cleaned orders, linked refunds, calculated city margins and answered all 12 questions in SQL. | Compared SQL results with an independent Python calculation and tested midnight, refunds, idle stores and zero-order users. |
 | 22 Dec 2026 | Evaluated the fee waiver, checked group balance and weekly effects, and compared daytime demand across customer groups. | Reconciled 42,000 assignments and 29,343 night orders, checked allocated costs against total margin and ran eight tests. |
+| 24 Dec 2026 | Completed the dashboard planned for 23 Dec. Added six KPIs, city and store detail, experiment results and an audit view. | Reconciled city margins and checked all 405 filter combinations. |
