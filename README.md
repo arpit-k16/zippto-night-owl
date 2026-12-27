@@ -1,5 +1,9 @@
 # Zippto Night Owl
 
+**[Live dashboard](https://zippto-night-owl-q54b.onrender.com)** · **[Final report (PDF)](reports/Zippto_Night_Owl_Final_Report.pdf)** · [CFO memo](reports/CFO_memo.pdf) · [AI judgment notes](AI_JUDGMENT.md)
+
+The dashboard runs on a free host, so the first visit after a quiet spell can take about a minute.
+
 **Night delivery lost ₹21.52 per order** in its first eight weeks. Day orders contributed ₹97.17 each. All four cities lost money at night. Hyderabad had the largest loss per order at ₹52.14.
 
 [Open the 12 answers and their SQL](ANSWERS.md) · [Cleaning logic](sql/clean.sql) · [Query file](sql/answers.sql) · [Audit counts](sql/audit.sql)
@@ -57,6 +61,7 @@ The separate experiment module uses NumPy, SciPy and Matplotlib. It checks the o
 ```powershell
 python -m pip install -r requirements-analysis.txt
 python -m unittest -v
+python -m reports.build_pdf
 python -m analysis.experiment_analysis $archive --check
 python -m analysis.experiment_analysis $archive
 ```
