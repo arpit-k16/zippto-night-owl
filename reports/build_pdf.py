@@ -155,13 +155,14 @@ def main():
 
     s = styles(9.5)
     story = [
+        # Page 1 is the CFO memo exactly as in CFO_memo.pdf.
+        *markdown(memo_path, styles(9.6)),
+        PageBreak(),
         Paragraph("Zippto Night Owl: final report", s["h1"]),
         Paragraph("Arpit · 27 December 2026 · Data: 28 September to 22 November 2026, IST", s["p"]),
         Paragraph(f'Live dashboard: <a href="{LIVE}" color="#1f5bb5">{LIVE}</a><br/>'
                   f'Code and SQL: <a href="{REPO}" color="#1f5bb5">{REPO}</a>', s["p"]),
-        *markdown(memo_path, s, demote=True)[3:],
-        PageBreak(),
-        Paragraph("The 12 questions", s["h1"]), answers(s),
+        Paragraph("The 12 questions", s["h2"]), answers(s),
         Spacer(1, 8), Paragraph("City economics, night only", s["h2"]), city_table(s),
         Paragraph("Break-even is orders per store-night at today’s fee mix. The standard-fee column "
                   "applies control-group behaviour to all assigned customers.", s["p"]),
